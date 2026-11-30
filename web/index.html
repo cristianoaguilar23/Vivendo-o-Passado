@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#090611">
+  <meta name="description" content="Vivendo o Passado — sua coleção pessoal de filmes, desenhos e séries clássicas.">
+  <meta name="application-name" content="Vivendo o Passado">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Vivendo o Passado · 1.8.4</title>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Vivendo o Passado - início">
+      <img src="assets/icon-192.png" alt="Logo Vivendo o Passado">
+      <span>VIVENDO <b>O PASSADO</b></span>
+    </a>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar no catálogo nostálgico..." aria-label="Buscar no catálogo"></label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">STREAMING NOSTÁLGICO • FILMES, SÉRIES E ANIMAÇÕES</p>
+        <h1>Reviva histórias<br><em>que marcaram época.</em></h1>
+        <p class="hero-text">Filmes, séries, desenhos e animes que marcaram gerações. Explore as prateleiras e escolha o próximo clássico para rever.</p>
+        <div class="hero-actions"><button class="btn primary" id="browseBtn">Explorar catálogo <span>→</span></button><button class="btn ghost hero-manchete" id="mancheteExplore" type="button">⚡ Especial TV Manchete</button></div>
+      <div class="developer-stamp"><span class="stamp-star">✦</span><span>DESENVOLVIDO POR</span><strong>CRISTIANO AGUILAR</strong><span class="stamp-star">✦</span></div>
+      </div>
+      <div class="hero-logo"><img src="assets/logo-original.jpg" alt="Logo oficial Vivendo o Passado"></div>
+      <div class="hero-glow"></div>
+    </section>
+<section class="nostalgia-library" id="nostalgiaLibrary"><div class="section-heading"><div><p class="eyebrow">BIBLIOTECA NOSTÁLGICA</p><h2>Encontre sua próxima lembrança</h2><p class="catalog-note">Carregando o acervo nostálgico… acervo em expansão: explore filmes, séries, desenhos e animes por título, gênero e década.</p></div></div><div class="library-tools"><input id="librarySearch" type="search" placeholder="Buscar título..." aria-label="Buscar biblioteca"><select id="libraryType"><option value="all">Todos os tipos</option><option value="filme">Filmes</option><option value="desenho">Desenhos</option><option value="anime">Animes</option><option value="serie">Séries</option></select><select id="libraryDecade"><option value="all">Todas as décadas</option><option value="1970s">Anos 70</option><option value="1980s">Anos 80</option><option value="1990s">Anos 90</option><option value="2000s">Anos 2000</option><option value="2010s">Anos 2010</option><option value="classic">Clássicos / sem década</option></select><select id="libraryGenre"><option value="all">Todos os gêneros</option></select><button id="libraryFavorites" class="text-button" type="button" aria-pressed="false">♥ Minha lista (0)</button><button id="libraryClear" class="text-button" type="button">Limpar filtros</button></div><p class="library-result" id="libraryResult">Carregando catálogo…</p><div class="library-grid" id="libraryGrid"></div></section>
+
+
+    <section class="feature-showcase" aria-label="Coleções nostálgicas em destaque">
+      <div class="feature-showcase-heading"><p class="eyebrow">SEU PASSADO, EM DESTAQUE</p><h2>Escolha uma viagem no tempo</h2><p>Atalhos para coleções especiais do nosso acervo nostálgico.</p></div>
+      <div class="feature-showcase-grid">
+        <button class="feature-tile manchete" type="button" data-vop-theme="manchete"><span class="feature-tag">TV MANCHETE</span><strong>Heróis que<br>marcaram época</strong><small>Jaspion • Jiraiya • Changeman</small><span class="feature-arrow">Explorar coleção →</span></button>
+        <button class="feature-tile sitcom" type="button" data-vop-theme="sitcom"><span class="feature-tag">COMÉDIA</span><strong>Rir como<br>antigamente</strong><small>Chris • Malcolm • Friends</small><span class="feature-arrow">Explorar coleção →</span></button>
+        <button class="feature-tile mystery" type="button" data-vop-theme="misterio"><span class="feature-tag">SUSPENSE</span><strong>Mistérios<br>inesquecíveis</strong><small>Twin Peaks • Arquivo X • Lost</small><span class="feature-arrow">Explorar coleção →</span></button>
+        <button class="feature-tile afternoon" type="button" data-vop-theme="sessao"><span class="feature-tag">SESSÃO DA TARDE</span><strong>Uma tarde<br>de aventura</strong><small>Goonies • clássicos • diversão</small><span class="feature-arrow">Explorar coleção →</span></button>
+      </div>
+    </section>
+
+    <section class="open-catalog" id="openCatalog">
+      <div class="section-heading"><div><p class="eyebrow">ESCOLHIDOS PARA VOCÊ</p><h2>Explore a nostalgia</h2><p class="catalog-note">Escolha um título e confira suas informações e as fontes disponíveis para assistir.</p></div><div class="catalog-header-actions"><button class="text-button" id="showOpenFavorites" type="button" aria-pressed="false">♥ Meus favoritos (0)</button><button class="text-button" id="refreshOpenCatalog">Atualizar catálogo ↻</button></div></div>
+      <section class="streaming-home" aria-label="Vitrine de filmes clássicos">
+        <div class="streaming-intro"><span class="streaming-kicker">SUA MÁQUINA DO TEMPO</span><h2>Sua próxima sessão nostálgica</h2><p>Prateleiras de clássicos, séries, animações e raridades para redescobrir.</p></div>
+        <div id="streamingRails"></div>
+      </section>
+      <div class="special-collections" aria-label="Coleções especiais">
+        <p class="special-label">✦ COLEÇÕES ESPECIAIS</p>
+        <div class="special-collection-list">
+          <button class="special-collection" type="button" data-special-term="silent film" data-special-category="movie" data-special-decade="all"><span>🎞️</span><b>Cinema mudo</b><small>Os primeiros clássicos</small></button>
+          <button class="special-collection" type="button" data-special-term="classic cartoon" data-special-category="animation" data-special-decade="all"><span>🐭</span><b>Desenhos antigos</b><small>Animações clássicas</small></button>
+          <button class="special-collection" type="button" data-special-term="science fiction" data-special-category="movie" data-special-decade="all"><span>🚀</span><b>Ficção científica</b><small>Viagens e outros mundos</small></button>
+          <button class="special-collection" type="button" data-special-term="horror classic" data-special-category="movie" data-special-decade="all"><span>🦇</span><b>Clássicos do terror</b><small>Suspense de outras épocas</small></button>
+          <button class="special-collection" type="button" data-special-term="documentary history" data-special-category="all" data-special-decade="all"><span>📽️</span><b>Memória histórica</b><small>Registros e documentários</small></button>
+        </div>
+      </div>
+      <div class="open-catalog-search" role="search"><input id="openCatalogSearch" type="search" placeholder="Buscar filmes, desenhos, séries…" aria-label="Buscar no catálogo gratuito"><button id="clearOpenCatalogSearch" class="text-button" type="button" hidden>Limpar</button></div>
+      <div class="catalog-tabs" role="group" aria-label="Categorias do catálogo aberto">
+        <button class="catalog-tab active" data-open-category="all">Destaques</button><button class="catalog-tab" data-open-category="movie">Filmes</button><button class="catalog-tab" data-open-category="animation">Animações</button><button class="catalog-tab" data-open-category="series">Séries e TV</button><button class="catalog-tab" data-open-category="anime">Animes</button>
+      </div>
+      <div class="catalog-decade-tabs" role="group" aria-label="Filtrar por década"><span>Década:</span><button class="catalog-decade active" data-open-decade="all" type="button">Todas</button><button class="catalog-decade" data-open-decade="1970" type="button">Anos 70</button><button class="catalog-decade" data-open-decade="1980" type="button">Anos 80</button><button class="catalog-decade" data-open-decade="1990" type="button">Anos 90</button><button class="catalog-decade" data-open-decade="2000" type="button">Anos 2000</button></div>
+      <div id="openCatalogStatus" class="catalog-status" role="status">Carregando títulos do catálogo aberto…</div>
+      <div id="openCatalogGrid" class="open-catalog-grid"></div>
+      <div class="catalog-more-wrap"><button id="loadMoreOpenCatalog" class="btn ghost" type="button" hidden>Carregar mais títulos</button></div>
+      <p class="catalog-disclaimer">Disponibilidade e direitos podem variar por item e país. Confira a licença e as condições na página original antes de reproduzir, compartilhar ou redistribuir. O catálogo é fornecido por terceiros e depende de conexão com a internet.</p>
+    </section>
+
+
+
+
+
+  </main>
+
+  <footer><span>VIVENDO O PASSADO</span><span>Sua viagem no tempo começa aqui. ❤️</span><span class="developer-footer">✦ DESENVOLVIDO POR <b>CRISTIANO AGUILAR</b> ✦</span><span class="small">Reproduza somente conteúdos que você possui ou tem autorização para acessar.</span></footer>
+
+  <script>
+    const headerSearch = document.getElementById('searchInput');
+    const catalogSearch = document.getElementById('openCatalogSearch');
+    headerSearch?.addEventListener('input', () => { if (catalogSearch) { catalogSearch.value = headerSearch.value; catalogSearch.dispatchEvent(new Event('input')); } });
+    catalogSearch?.addEventListener('input', () => { if (headerSearch && headerSearch.value !== catalogSearch.value) headerSearch.value = catalogSearch.value; });
+    document.getElementById('browseBtn')?.addEventListener('click', () => document.getElementById('openCatalog')?.scrollIntoView({behavior:'smooth'}));
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  </script>
+  <dialog id="playerDialog" class="vop-player-dialog"><div class="vop-player-shell"><header class="vop-player-header"><strong id="playerCaption">Reprodução</strong><button id="playerClose" type="button" aria-label="Fechar player">✕ Fechar</button></header><p id="playerSourceNote" class="vop-source-note">Fonte e licença declaradas pelo depositante; confira os detalhes na página original.</p><video id="videoPlayer" controls playsinline preload="metadata"></video><details class="vop-player-diagnostics"><summary>Detalhes técnicos da reprodução</summary><div id="playerDiagnostics">Aguardando dados do vídeo.</div></details><div class="vop-track-tools"><button id="playerSubtitleToggle" type="button" disabled>Legendas: indisponíveis</button><label id="playerAudioLabel" for="playerAudioSelect">Áudio</label><select id="playerAudioSelect" disabled><option>Trilha única / não identificada</option></select></div><div class="vop-player-footer"><p id="playerStatus">A reprodução depende de vídeo e licença aberta confirmados.</p><button id="playerRetry" type="button">↻ Tentar novamente</button><button id="playerFullscreen" type="button">⛶ Tela cheia</button></div></div></dialog>
+  <script src="catalog.js"></script>
+  <script src="catalog-library.js"></script>
+  <script src="manchete-spotlight.js"></script>
+</body>
+</html>
