@@ -1,5 +1,5 @@
 
-name: Vivendo o Passado 1.8.13 - Android APK
+name: Vivendo o Passado - Android APK
 
 on:
   workflow_dispatch:
@@ -12,8 +12,10 @@ on:
       - 'web/**'
       - 'scripts/**'
       - 'VERSION'
-      - 'Vivendo_o_Passado_v1_8_13_CATALOGO_VISUAL.zip'
       - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -22,12 +24,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Extract version 1.8.13 project ZIP
-        run: |
-          mkdir -p /tmp/vp813
-          unzip -q -o Vivendo_o_Passado_v1_8_13_CATALOGO_VISUAL.zip -d /tmp/vp813
-          cp -a /tmp/vp813/vp812/. .
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -52,7 +48,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Vivendo-o-Passado-1.8.13-APK
+          name: Vivendo-o-Passado-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
